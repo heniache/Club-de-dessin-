@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: apache_php
+    user: "www-data"
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: docker 
+    volumes:
+      - ./site:/var/www/html/
+      - ./drawings:/var/www/html/drawings
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:11
+    container_name: mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app_db
+      MYSQL_USER: db_etu
+      MYSQL_PASSWORD: N3twork!
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: db_etu
+      PMA_PASSWORD: N3twork!
+    depends_on:
+      - db
+
+volumes:
+  db_data:

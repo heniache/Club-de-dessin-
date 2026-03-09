@@ -1,0 +1,22 @@
+.filterDateStart{
+    display:inline-block;
+}
+
+.filterAnd{
+    display:none; 
+    margin:0 0.4rem; 
+    font-weight:700; 
+    align-self:center;
+    display: none;
+    opacity: 1;
+    transform: scale(0.9);
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.filterDateEnd{
+    display:none;
+}
+
+.table{
+    border-spacing: 8px;
+}

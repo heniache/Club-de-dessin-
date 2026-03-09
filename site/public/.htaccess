@@ -1,0 +1,40 @@
+RewriteEngine On
+RewriteBase /
+
+# Règle spécifique pour les détails de concours: accepter both /concours-123 and /concours-123.php
+# Ex: /concours-123 or /concours-123.php -> details_concours.php?id=123 (interne)
+RewriteRule ^concours-([0-9]+)(?:\.php)?$ details_concours.php?id=$1 [L,QSA]
+
+# Redirect explicit .php requests to clean URLs (301 permanent)
+RewriteCond %{THE_REQUEST} \s/([^\s\?]+)\.php[\?\s] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Serve existing files and directories as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Explicit aliases for public pages (clean URLs -> PHP files)
+RewriteRule ^accueil/?$ accueil.php [L,QSA]
+RewriteRule ^a-propos/?$ apropos.php [L,QSA]
+RewriteRule ^concours/?$ concours.php [L,QSA]
+RewriteRule ^connexion/?$ connexion.php [L,QSA]
+RewriteRule ^consultations/?$ dessins.php [L,QSA]
+RewriteRule ^details-concours/?$ details_concours.php [L,QSA]
+RewriteRule ^inscription/?$ inscription.php [L,QSA]
+RewriteRule ^liste-clubs/?$ listeClubs.php [L,QSA]
+RewriteRule ^liste-concours/?$ listeConcours.php [L,QSA]
+RewriteRule ^liste-utilisateurs/?$ listeUtilisateurs.php [L,QSA]
+RewriteRule ^logout/?$ logout.php [L,QSA]
+RewriteRule ^profil/?$ profil.php [L,QSA]
+RewriteRule ^soumettre-dessin/?$ soumettreDessin.php [L,QSA]
+RewriteRule ^voir-dessin/?$ voirDessin.php [L,QSA]
+RewriteRule ^$ index.php [L,QSA]
+
+# Fallback: if a request matches a filename without extension and the .php exists, serve it
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# End of rules

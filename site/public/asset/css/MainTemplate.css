@@ -1,0 +1,291 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-purple: #9b72cf; /* Violet */
+    --primary-dark-purple: #725399; /* Violet foncé */
+    --bg-gray: #f5f5f5;        /* Gris de fond */
+    --text-black: #000000;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- HEADER --- */
+.site-header {
+    background-color: white;
+    padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.site-header { position: relative; }
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-black);
+}
+
+.logo:hover {
+    cursor: pointer;
+}
+
+.purple-text {
+    color: var(--primary-purple);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 4rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.main-nav a:hover {
+    color: var(--primary-purple);
+}
+
+/* Role badge shown before the username in header */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    box-sizing: border-box;
+    border: 2px solid rgba(0,0,0,0.06);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* role shapes and colors — matches site palette */
+.role-A { /* Administrateur — circle */
+    background: var(--primary-dark-purple) !important;
+    border-radius: 50%;
+    border-color: rgba(0,0,0,0.12);
+}
+.role-E { /* Evaluateur — teal */
+    background: #1aa3a3 !important;
+    border-radius: 6px;
+    border-color: rgba(0,0,0,0.08);
+}
+.role-D { /* Directeur — amber */
+    background: #f39c12 !important;
+    border-radius: 6px;
+    border-color: rgba(0,0,0,0.08);
+}
+.role-C { /* Compétiteur — green */
+    background: #28a745 !important;
+    border-radius: 6px;
+    border-color: rgba(0,0,0,0.08);
+}
+.role-P { /* Président — purple variant */
+    background: #9b72cf !important;
+    border-radius: 6px;
+    border-color: rgba(0,0,0,0.08);
+}
+.role-U { /* Sans rôle — neutral gray */
+    background: #6c757d !important;
+    border-radius: 6px;
+    border-color: rgba(0,0,0,0.08);
+}
+
+.header-username { margin-right: 0.5rem; font-weight:600; }
+
+
+/* --- CONTENU DU MILIEU --- */
+.main-content {
+    background-color: var(--bg-gray);
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Container that wraps page content to constrain width and add breathing space */
+.page-container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 2rem 1rem;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+    background-color: white;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* --- TABLE CONCOURS --- */
+.concours-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.concours-table thead th {
+    background: linear-gradient(90deg, var(--primary-purple), var(--primary-dark-purple));
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    text-align: center;
+}
+.concours-table tbody td {
+    padding: 0.6rem 1rem;
+    text-align: center;
+    vertical-align: middle;
+    border-top: 1px solid #eee;
+}
+.concours-table tbody tr:nth-child(odd) {
+    background: #fbfbfb;
+}
+.concours-table td:first-child,
+.concours-table th:first-child {
+    text-transform: capitalize;
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.75rem 0;
+}
+
+/* --- HERO / INDEX --- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 1rem;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfbff 100%);
+}
+.hero-card {
+    max-width: 900px;
+    background: white;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+.hero-logo {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-black);
+}
+.hero-subtitle {
+    font-size: 1.4rem;
+    margin-top: 0.25rem;
+    color: #333;
+}
+.hero-desc {
+    color: #444;
+    max-width: 70ch;
+    line-height: 1.5;
+    margin-top: 0.25rem;
+}
+.hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+}
+
+
+.hamburger span {
+    width: 22px;
+    height: 2px;
+    background: var(--primary-purple);
+    display: block;
+}
+
+.menu-dropdown { display: none !important; }
+.menu-dropdown .btn { width: 160px; text-align: center; }
+
+/* Secondary button (consistent 'Retour' color) */
+.btn--secondary { background: #6aa6c9; color: #fff; border: 2px solid #6aa6c9; }
+
+/* Page title style to match hero */
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-black);
+    margin: 1.25rem 0;
+    text-align: center;
+}
+
+.proposition-title {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    color: var(--primary-dark-purple);
+}
+
+/* Center filters */
+.filters {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin: 0.75rem 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Profile form centering */
+.profile-form { max-width: 800px; margin: 0 auto; }
+
+/* Center the table and limit its width */
+.concours-table { max-width: 1000px; margin: 0 auto; }
+
+/* Profile form inputs full width and table layout */
+.profile-form table { width: 100%; }
+.profile-form td { vertical-align: middle; padding: 0.5rem; }
+.profile-form input, .profile-form select, .profile-form textarea { width: 100%; box-sizing: border-box; }
+
+/* Inline actions for forms (update + back) */
+.form-actions-inline {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    align-items: center;
+}
+.form-actions-inline .btn--update { padding: 0.35rem 0.6rem; min-width: 140px; }
+.form-actions-inline .btn--secondary { min-width: 100px; }
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn--small { padding: 0.35rem 0.6rem; font-size: 0.9rem; border-radius: 8px; }
+.btn--primary { background: var(--primary-purple); color: #fff; border: 2px solid var(--primary-purple); }
+.btn--outline { background: transparent; color: var(--primary-purple); border: 2px solid var(--primary-purple); }
